@@ -1,0 +1,346 @@
+// Variables de color y diseño
+$bg-color: #0a0e17;
+$text-color: #e0f2fe;
+$accent-color-1: #00d9ff;
+$accent-color-2: #9d4edd;
+$accent-color-3: #ff6b6b;
+$accent-color-4: #51cf66;
+$accent-color-5: #ffd43b;
+$key-bg: #1a2238;
+$key-border: #2d3a5c;
+$title-color: #38bdf8;
+
+// Mixins para reutilización
+@mixin flex-center {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+@mixin key-shape {
+  height: 3.2em;
+  width: 3.2em;
+  border-radius: 0.5em;
+  line-height: 3.2em;
+  margin: 0.35em;
+  transition: all 0.2s ease;
+  text-align: center;
+  font-size: 1.1em;
+  font-weight: 600;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+}
+
+@mixin key-hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.4);
+}
+
+// Estilos generales
+body {
+  background-color: $bg-color;
+  background-image: 
+    radial-gradient(circle at 10% 20%, rgba(45, 58, 92, 0.3) 0%, transparent 20%),
+    radial-gradient(circle at 90% 80%, rgba(157, 78, 221, 0.2) 0%, transparent 20%);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  font-weight: 600;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 1em;
+  overflow-x: hidden;
+}
+
+.title {
+  color: $title-color;
+  text-transform: uppercase;
+  margin-top: 2.5em;
+  margin-bottom: 2.5em;
+  font-size: 1.2em;
+  letter-spacing: 0.4em;
+  text-align: center;
+  position: relative;
+  padding-bottom: 0.5em;
+  
+  &::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100px;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, $accent-color-1, transparent);
+  }
+}
+
+.keyboard {
+  display: flex;
+  flex-direction: column;
+  background: rgba(26, 34, 56, 0.7);
+  backdrop-filter: blur(10px);
+  border-radius: 1.2em;
+  padding: 1.5em;
+  box-shadow: 
+    0 15px 35px rgba(0, 0, 0, 0.5),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  margin-bottom: 2em;
+}
+
+.row {
+  list-style: none;
+  display: flex;
+  justify-content: center;
+  margin: 0.2em 0;
+}
+
+li {
+  @include key-shape;
+  color: $text-color;
+  background-color: $key-bg;
+  border: 2px solid $key-border;
+  cursor: pointer;
+  user-select: none;
+  
+  &:hover {
+    @include key-hover;
+  }
+}
+
+// Teclas especiales con anchos diferentes
+#tab {
+  width: 5.5em;
+}
+
+#caps {
+  width: 6.5em;
+}
+
+#left-shift {
+  width: 8.5em;
+}
+
+#enter {
+  width: 6.5em;
+}
+
+#right-shift {
+  width: 8.5em;
+}
+
+#back {
+  width: 5.5em;
+}
+
+// Colores para cada tipo de dedo
+.pinky {
+  background: linear-gradient(145deg, $key-bg, darken($key-bg, 5%));
+  border: 2px solid $accent-color-1;
+  color: $accent-color-1;
+  
+  &.selected {
+    background: transparent;
+    color: $accent-color-1;
+    border: 2px solid $accent-color-1;
+    box-shadow: 
+      0 0 15px rgba(0, 217, 255, 0.5),
+      inset 0 0 15px rgba(0, 217, 255, 0.1);
+  }
+}
+
+.ring {
+  background: linear-gradient(145deg, $key-bg, darken($key-bg, 5%));
+  border: 2px solid $accent-color-2;
+  color: $accent-color-2;
+  
+  &.selected {
+    background: transparent;
+    color: $accent-color-2;
+    border: 2px solid $accent-color-2;
+    box-shadow: 
+      0 0 15px rgba(157, 78, 221, 0.5),
+      inset 0 0 15px rgba(157, 78, 221, 0.1);
+  }
+}
+
+.middle {
+  background: linear-gradient(145deg, $key-bg, darken($key-bg, 5%));
+  border: 2px solid $accent-color-3;
+  color: $accent-color-3;
+  
+  &.selected {
+    background: transparent;
+    color: $accent-color-3;
+    border: 2px solid $accent-color-3;
+    box-shadow: 
+      0 0 15px rgba(255, 107, 107, 0.5),
+      inset 0 0 15px rgba(255, 107, 107, 0.1);
+  }
+}
+
+.pointer1st {
+  background: linear-gradient(145deg, $key-bg, darken($key-bg, 5%));
+  border: 2px solid $accent-color-4;
+  color: $accent-color-4;
+  
+  &.selected {
+    background: transparent;
+    color: $accent-color-4;
+    border: 2px solid $accent-color-4;
+    box-shadow: 
+      0 0 15px rgba(81, 207, 102, 0.5),
+      inset 0 0 15px rgba(81, 207, 102, 0.1);
+  }
+}
+
+.pointer2nd {
+  background: linear-gradient(145deg, $key-bg, darken($key-bg, 5%));
+  border: 2px solid $accent-color-5;
+  color: $accent-color-5;
+  
+  &.selected {
+    background: transparent;
+    color: $accent-color-5;
+    border: 2px solid $accent-color-5;
+    box-shadow: 
+      0 0 15px rgba(255, 212, 59, 0.5),
+      inset 0 0 15px rgba(255, 212, 59, 0.1);
+  }
+}
+
+// Animación para tecla seleccionada
+.selected {
+  -webkit-animation: vibrate-1 0.3s linear infinite both;
+          animation: vibrate-1 0.3s linear infinite both;
+}
+
+// Animación para tecla presionada
+.hit {
+  -webkit-animation: hit 0.3s cubic-bezier(0.390, 0.575, 0.565, 1.000) both;
+          animation: hit 0.3s cubic-bezier(0.390, 0.575, 0.565, 1.000) both;
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+// Animación para tecla seleccionada (vibrar)
+@-webkit-keyframes vibrate-1 {
+  0% {
+    -webkit-transform: translate(0) scale(1.05);
+            transform: translate(0) scale(1.05);
+  }
+  20% {
+    -webkit-transform: translate(-1px, 1px) scale(1.05);
+            transform: translate(-1px, 1px) scale(1.05);
+  }
+  40% {
+    -webkit-transform: translate(-1px, -1px) scale(1.05);
+            transform: translate(-1px, -1px) scale(1.05);
+  }
+  60% {
+    -webkit-transform: translate(1px, 1px) scale(1.05);
+            transform: translate(1px, 1px) scale(1.05);
+  }
+  80% {
+    -webkit-transform: translate(1px, -1px) scale(1.05);
+            transform: translate(1px, -1px) scale(1.05);
+  }
+  100% {
+    -webkit-transform: translate(0) scale(1.05);
+            transform: translate(0) scale(1.05);
+  }
+}
+
+@keyframes vibrate-1 {
+  0% {
+    -webkit-transform: translate(0) scale(1.05);
+            transform: translate(0) scale(1.05);
+  }
+  20% {
+    -webkit-transform: translate(-1px, 1px) scale(1.05);
+            transform: translate(-1px, 1px) scale(1.05);
+  }
+  40% {
+    -webkit-transform: translate(-1px, -1px) scale(1.05);
+            transform: translate(-1px, -1px) scale(1.05);
+  }
+  60% {
+    -webkit-transform: translate(1px, 1px) scale(1.05);
+            transform: translate(1px, 1px) scale(1.05);
+  }
+  80% {
+    -webkit-transform: translate(1px, -1px) scale(1.05);
+            transform: translate(1px, -1px) scale(1.05);
+  }
+  100% {
+    -webkit-transform: translate(0) scale(1.05);
+            transform: translate(0) scale(1.05);
+  }
+}
+
+// Animación para tecla presionada
+@-webkit-keyframes hit {
+  0% {
+    -webkit-transform: scale(1.3);
+            transform: scale(1.3);
+    box-shadow: 0 0 20px rgba(255, 255, 255, 0.5);
+  }
+  100% {
+    -webkit-transform: scale(1);
+            transform: scale(1);
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+  }
+}
+
+@keyframes hit {
+  0% {
+    -webkit-transform: scale(1.3);
+            transform: scale(1.3);
+    box-shadow: 0 0 20px rgba(255, 255, 255, 0.5);
+  }
+  100% {
+    -webkit-transform: scale(1);
+            transform: scale(1);
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+  }
+}
+
+// Responsividad
+@media (max-width: 768px) {
+  li {
+    height: 2.5em;
+    width: 2.5em;
+    line-height: 2.5em;
+    font-size: 0.9em;
+    margin: 0.25em;
+  }
+  
+  #tab, #back { width: 4em; }
+  #caps, #enter { width: 5em; }
+  #left-shift, #right-shift { width: 6em; }
+  
+  .title {
+    font-size: 0.9em;
+    margin-top: 1.5em;
+    margin-bottom: 1.5em;
+  }
+  
+  .keyboard {
+    padding: 1em;
+    margin-bottom: 1em;
+  }
+}
+
+// Indicador de estado
+.status-indicator {
+  margin-top: 2em;
+  color: $text-color;
+  font-size: 0.9em;
+  opacity: 0.8;
+  text-align: center;
+  
+  .highlight {
+    color: $accent-color-1;
+    font-weight: bold;
+  }
+}
